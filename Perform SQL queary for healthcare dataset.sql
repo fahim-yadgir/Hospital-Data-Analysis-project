@@ -526,3 +526,11 @@ select Hospital , count(Room_Number)as count_hospital
 from healtcare_dataset
 group by Hospital
 order by count_hospital desc;
+
+select sub.`name`,sub.age , sub.gender , sub.medical_condition ,sub.Billing_Amount
+from
+(
+	select `name`,age , gender , medical_condition ,Billing_Amount,dense_rank() over(partition by medical_condition order by Billing_Amount desc)as top_billing_each_condition
+    from healtcare_dataset
+)as sub
+where top_billing_each_condition <= 3;
